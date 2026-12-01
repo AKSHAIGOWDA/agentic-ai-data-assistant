@@ -34,7 +34,7 @@ def _deterministic_nl_to_sql(question: str) -> str:
     if "revenue" in q and "region" in q:
         return (
             "SELECT region, COUNT(*) AS order_count, ROUND(SUM(amount_usd), 2) AS total_revenue_usd "
-            "FROM fact_orders WHERE status != 'CANCELLED' GROUP BY region ORDER BY total_revenue_usd DESC"
+            "FROM fact_orders WHERE status != 'CANCELLED' GROUP BY region ORDER BY total_revenue_usd DESC, region ASC"
         )
     if "customer" in q and ("top" in q or "spend" in q or "revenue" in q):
         return (
